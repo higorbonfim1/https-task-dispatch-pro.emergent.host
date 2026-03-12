@@ -1,53 +1,42 @@
-import { useEffect } from "react";
+import { useState } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Toaster } from "@/components/ui/sonner";
+import { AppSidebar } from "@/components/AppSidebar";
+import { HeaderBar } from "@/components/HeaderBar";
+import DashboardPage from "@/pages/DashboardPage";
+import CustomersPage from "@/pages/CustomersPage";
+import DevicesPage from "@/pages/DevicesPage";
+import OrdersPage from "@/pages/OrdersPage";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+const AppLayout = () => {
+  const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="app-shell" data-testid="app-shell">
+      <AppSidebar collapsed={collapsed} setCollapsed={setCollapsed} />
+      <main className="app-main" data-testid="app-main-content">
+        <HeaderBar />
+        <section className="app-content" data-testid="app-route-content">
+          <Routes>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/clientes" element={<CustomersPage />} />
+            <Route path="/equipamentos" element={<DevicesPage />} />
+            <Route path="/ordens" element={<OrdersPage />} />
+          </Routes>
+        </section>
+      </main>
     </div>
   );
 };
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <AppLayout />
+      <Toaster position="top-right" data-testid="global-toaster" />
+    </BrowserRouter>
   );
 }
 
