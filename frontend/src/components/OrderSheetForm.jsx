@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -28,11 +29,27 @@ export const OrderSheetForm = ({
   isSaving,
   onSubmit,
 }) => {
+  const sheetContentRef = useRef(null);
   const customerDevices = devices.filter((item) => item.customer_id === form.customer_id);
+
+  useEffect(() => {
+    if (!open || !sheetContentRef.current) {
+      return;
+    }
+    const timeoutId = window.setTimeout(() => {
+      sheetContentRef.current?.scrollTo({ top: 0, behavior: "auto" });
+    }, 220);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [open]);
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full overflow-y-auto sm:max-w-xl" data-testid="create-order-sheet">
+      <SheetContent
+        ref={sheetContentRef}
+        className="w-full overflow-y-auto sm:max-w-xl"
+        data-testid="create-order-sheet"
+      >
         <SheetHeader>
           <SheetTitle data-testid="create-order-sheet-title">Nova ordem de serviço</SheetTitle>
           <SheetDescription data-testid="create-order-sheet-description">

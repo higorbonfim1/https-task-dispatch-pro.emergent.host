@@ -155,7 +155,7 @@ async def get_service_order_meta():
     }
 
 
-@api_router.post("/customers", response_model=CustomerResponse)
+@api_router.post("/customers", response_model=CustomerResponse, status_code=201)
 async def create_customer(payload: CustomerCreate):
     customer = payload.model_dump()
     customer["id"] = str(uuid.uuid4())
@@ -170,7 +170,7 @@ async def list_customers():
     return customers
 
 
-@api_router.post("/devices", response_model=DeviceResponse)
+@api_router.post("/devices", response_model=DeviceResponse, status_code=201)
 async def create_device(payload: DeviceCreate):
     customer = await db.customers.find_one({"id": payload.customer_id}, {"_id": 0})
     if not customer:
@@ -191,7 +191,7 @@ async def list_devices(customer_id: Optional[str] = Query(default=None)):
     return devices
 
 
-@api_router.post("/service-orders", response_model=ServiceOrderResponse)
+@api_router.post("/service-orders", response_model=ServiceOrderResponse, status_code=201)
 async def create_service_order(payload: ServiceOrderCreate):
     customer = await db.customers.find_one({"id": payload.customer_id}, {"_id": 0})
     if not customer:
