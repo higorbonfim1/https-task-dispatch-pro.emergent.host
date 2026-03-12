@@ -1,0 +1,154 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "TechFix Pro",
+      "archetype": "The Performance Pro",
+      "tone": "Efficient, Trustworthy, Technical, Clear",
+      "description": "A precision-engineered service management platform for computer repair shops. It prioritizes clarity, speed, and status visibility."
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Manrope, sans-serif",
+        "body": "Inter, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl font-bold tracking-tight",
+        "h2": "text-3xl font-semibold tracking-tight",
+        "h3": "text-2xl font-semibold tracking-tight",
+        "p": "text-base leading-relaxed text-muted-foreground",
+        "small": "text-sm font-medium text-muted-foreground"
+      }
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "hsl(221.2 83.2% 53.3%)",
+          "foreground": "hsl(210 40% 98%)"
+        },
+        "secondary": {
+          "DEFAULT": "hsl(210 40% 96.1%)",
+          "foreground": "hsl(222.2 47.4% 11.2%)"
+        },
+        "accent": {
+          "DEFAULT": "hsl(210 40% 96.1%)",
+          "foreground": "hsl(222.2 47.4% 11.2%)"
+        },
+        "background": "hsl(0 0% 100%)",
+        "foreground": "hsl(222.2 84% 4.9%)",
+        "card": "hsl(0 0% 100%)",
+        "card_foreground": "hsl(222.2 84% 4.9%)",
+        "border": "hsl(214.3 31.8% 91.4%)",
+        "input": "hsl(214.3 31.8% 91.4%)",
+        "ring": "hsl(221.2 83.2% 53.3%)"
+      },
+      "semantic": {
+        "success": "text-emerald-600 bg-emerald-50 border-emerald-200",
+        "warning": "text-amber-600 bg-amber-50 border-amber-200",
+        "danger": "text-rose-600 bg-rose-50 border-rose-200",
+        "info": "text-blue-600 bg-blue-50 border-blue-200"
+      }
+    },
+    "layout": {
+      "spacing": {
+        "container_padding": "p-6 md:p-8 lg:p-12",
+        "section_gap": "gap-8",
+        "card_padding": "p-6"
+      },
+      "grid": {
+        "dashboard": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6",
+        "detail_view": "grid grid-cols-1 lg:grid-cols-3 gap-8"
+      },
+      "radius": {
+        "default": "rounded-lg",
+        "card": "rounded-xl",
+        "button": "rounded-md"
+      }
+    },
+    "components": {
+      "buttons": {
+        "primary": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm transition-all active:scale-95",
+        "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-sm",
+        "ghost": "hover:bg-accent hover:text-accent-foreground",
+        "destructive": "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm"
+      },
+      "cards": {
+        "base": "bg-card text-card-foreground rounded-xl border border-border shadow-sm",
+        "hover": "hover:shadow-md transition-shadow duration-200"
+      },
+      "inputs": {
+        "base": "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+      },
+      "status_badge": {
+        "base": "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+      }
+    },
+    "visual_enhancers": {
+      "shadows": {
+        "soft": "shadow-[0_2px_8px_rgba(0,0,0,0.04)]",
+        "medium": "shadow-[0_4px_16px_rgba(0,0,0,0.08)]",
+        "glow": "shadow-[0_0_12px_rgba(59,130,246,0.3)]"
+      },
+      "glass": "bg-white/80 backdrop-blur-md border-white/20 shadow-sm",
+      "gradients": {
+        "subtle_bg": "bg-gradient-to-b from-slate-50 to-white",
+        "primary_action": "bg-gradient-to-r from-blue-600 to-indigo-600"
+      }
+    }
+  },
+  "assets": {
+    "images": [
+      {
+        "category": "technician_working",
+        "url": "https://images.pexels.com/photos/31725401/pexels-photo-31725401.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Technician carefully examining hardware components",
+        "usage": "Login screen background, Empty state for 'No Orders'"
+      },
+      {
+        "category": "repair_tools",
+        "url": "https://images.unsplash.com/photo-1709102884400-b50ca1a12bc3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwxfHxjb21wdXRlciUyMHJlcGFpciUyMHRlY2huaWNpYW4lMjB3b3JraW5nfGVufDB8fHx8MTc3MzM1ODUwN3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Close up of repairing laptop",
+        "usage": "Dashboard promo or help section"
+      },
+      {
+        "category": "motherboard",
+        "url": "https://images.unsplash.com/photo-1768633647910-7e6fb53e5b0f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwyfHxjb21wdXRlciUyMHJlcGFpciUyMHRlY2huaWNpYW4lMjB3b3JraW5nfGVufDB8fHx8MTc3MzM1ODUwN3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Detailed motherboard work",
+        "usage": "Service details header background (dimmed)"
+      }
+    ],
+    "icons": {
+      "library": "lucide-react",
+      "usage": "Use crisp, 1.5px stroke icons. Size 16px for small UI, 20px for nav, 24px for headers."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use 'Manrope' from Google Fonts for all headings. Use 'Inter' for body.",
+    "Implement a Sidebar Navigation (Left) that is collapsible. It should be dark blue/slate in contrast to the light content area.",
+    "Dashboard must show 4 Key Metrics at the top: 'Orders in Progress', 'Pending Approval', 'Completed Today', 'Total Revenue'.",
+    "Use Shadcn 'Table' for the Service Order List. Include columns: ID, Client, Equipment, Status, Date, Priority.",
+    "Status badges must use the semantic colors defined above (e.g. Green for 'Concluído', Amber for 'Em Análise').",
+    "Use Shadcn 'Sheet' (Slide-over) for creating new Service Orders to keep context.",
+    "Use Shadcn 'Dialog' (Modal) for critical confirmations (e.g., Delete Order).",
+    "Ensure all inputs have 'data-testid' attributes for testing.",
+    "Do not use gradients for backgrounds. Use clean whites and subtle grays.",
+    "For the Service Order Detail view, use a 2-column layout: Left (Customer & Device Info), Right (Status Timeline & Technotes).",
+    "Add a 'Dark Mode' toggle in the settings or user menu.",
+    "Use 'sonner' for all toast notifications (Success/Error feedback)."
+  ],
+  "universal_guidelines": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) for sticky headers.",
+    "You MUST NOT apply universal transition (e.g., transition: all).",
+    "You MUST NOT center align the app container.",
+    "Always use modern button styles (pill or sharp) with interaction animations.",
+    "NEVER use AI assistant Emoji characters like 🤖🧠 etc.",
+    "Every interaction needs micro-animations - hover states, transitions.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Prioritize using pre-existing components from src/components/ui.",
+    "Components MUST use named exports.",
+    "Pages MUST use default exports."
+  ]
+}
